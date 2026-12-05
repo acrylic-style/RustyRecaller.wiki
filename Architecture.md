@@ -34,9 +34,13 @@ The desktop stores session credentials in the OS credential store and history in
 
 Server retention expiration removes event ciphertext while preserving a distinct expiration marker; downloaded local history remains. Explicit user deletion propagates to syncing devices. Self-hosted retention defaults to indefinite; deployment configuration can set an expiration period.
 
+## Local MCP access
+
+When the desktop user enables MCP, the app exposes the history currently loaded in its timeline through a loopback HTTP server. The server is disabled by default, uses a generated bearer token and port for each activation, and stops when disabled, on sign-out, or on quit. The MCP client receives decrypted activity data from the desktop rather than from the sync API. Shared details include timestamps, event types, and selected activity fields; titles and file paths are excluded unless the user opts in when enabling MCP. Keep the bearer token private: any client with it can read the exposed history, and that client may forward results to an external AI provider. MCP offers read-only tools to count events by type and search recent history; it does not modify the event store.
+
 ## AI summary data
 
-Summary input is decrypted and aggregated on the device for the selected period. The user reviews the preview and chooses whether to include titles/paths before submission. Names are excluded by default. The sync service does not retrieve history for a summary.
+Summary input is decrypted and aggregated on the device for the selected period. The user reviews the preview and chooses whether to include titles/paths before submission. The sync service does not retrieve history for a summary.
 
 - **Built-in provider:** the device sends confirmed aggregates to its configured RustyRecaller server; the server forwards them to OpenAI's Chat Completions API. The API uses `store: false`, does not persist summary inputs or outputs, and returns the result. Provider retention terms can still apply.
 - **Bring your own key:** the desktop sends directly to the chosen API endpoint; the key is kept in the OS credential store.

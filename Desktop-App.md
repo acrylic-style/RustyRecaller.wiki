@@ -41,6 +41,19 @@ Available destinations are:
 
 The aggregation starts at 30-minute intervals and broadens to daily or seven-day intervals as needed to fit the input budget. If allowed, the model can request up to two finer-detail lookups from the device. For the built-in provider, the server forwards the confirmed input to OpenAI; see [Sync API and self-hosting](Sync-API#optional-local-inference) and [Architecture and data](Architecture#ai-summary-data).
 
+## External AI clients (MCP)
+
+In **External AI (MCP)**, choose **Enable MCP**, review the data-sharing notice, and confirm. The app shares the current history available in its timeline with a local MCP client. By default, shared details omit window titles and file paths; select **Include file paths and window titles** during confirmation to share them. Shared events can also include timestamps, event types, app names, workspaces, work targets, repositories, branches, command names, end times, durations, and exit codes. MCP clients may forward results to an AI provider or another external service.
+
+After enabling, configure a client to use the displayed Streamable HTTP endpoint and `Authorization: Bearer <token>` header. The endpoint listens on the device's loopback address using a generated port, and a fresh token and endpoint are generated each time MCP is enabled. Keep the token private. MCP is disabled by default and stops when disabled, when signing out, or when quitting the app; it does not automatically re-enable after a restart.
+
+The server provides two read-only tools:
+
+- `summarize_activity` counts events by type in the requested range.
+- `search_history` finds events in the requested range, optionally matching text in event types or details. Results are newest first; the default limit is 25 and the maximum is 100.
+
+Both tools require `fromMs` (inclusive) and `toMs` (exclusive), as UTC Unix timestamps in milliseconds. MCP access does not modify history.
+
 ## Account and devices
 
 The **Account and devices** panel lists signed-in devices and lets you revoke another device's sync access. It also supports password changes, which require the current password and Secret Key, and account deletion, which requires reauthentication and handle confirmation.
