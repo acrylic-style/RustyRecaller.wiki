@@ -1,0 +1,48 @@
+# Desktop app
+
+The desktop app is built with Tauri, Rust, React, and TypeScript. It provides sign-in, local history, collection controls, sync, summaries, and account/device management. Windows is the supported foreground-collection platform; the collection command reports an error on other platforms.
+
+## Sign in or create an account
+
+On the sign-in screen, enter a sync server URL, handle, password, and Secret Key. Use an HTTPS URL except for localhost, where HTTP is allowed. Handles contain one to 32 lowercase letters, digits, or underscores (`[a-z0-9_]{1,32}`).
+
+When creating an account, the app generates a Secret Key and requires confirmation that it has been saved. The Secret Key cannot be reissued. A new device needs the same handle, password, and Secret Key to unlock synced history. See [Architecture and data](Architecture) for the authentication and encryption model.
+
+## Collect activity on Windows
+
+In **Collection settings**, choose:
+
+- **AFK minutes:** 1–1,440 minutes; defaults to five. The collector closes the active interval when the user is AFK or the screen is locked.
+- **Window titles:** collect titles for allowlisted apps (default), all apps, or none. Enter comma-separated app names for the allowlist.
+- **Git tracking:** enable or disable Git change collection from enabled VS Code workspaces. This is enabled by default.
+- **Launch at Windows sign-in:** optionally start the app when the Windows user signs in.
+
+Press **Start collection** to begin. Settings cannot be changed while collecting. The app continues in the system tray when its window is closed; the tray can reopen the window, pause collection, or quit the app. Pausing or quitting closes any open interval.
+
+Install and enable the [VS Code extension](VS-Code-Extension) to allow file and Git tracking for specific trusted workspaces.
+
+## History and sync
+
+History is stored locally in SQLite. The app synchronizes automatically about every 15 seconds and provides **Sync now** for an immediate sync. Events created offline remain queued until they can be uploaded.
+
+Search terms match event types and payload data. Use either or both date boundaries; dates are interpreted in the device's local time zone and boundaries include the selected days. The app shows the matching event count, a timeline, and app usage totals clipped to the selected date range. It does not display a list of individual events.
+
+Use **Delete matching events** (or **Delete all history**) to select events for bulk deletion. Deletion removes each selected event or interval in full and syncs the deletion to other devices. The selection is fixed when the confirmation appears.
+
+## AI summaries
+
+Choose a local date range of at most 366 days, then create and review the input preview before sending it. Titles and paths are excluded by default; the preview option can include names. Items can be excluded before submission. Summaries cite source events, and saved summaries are encrypted and stored locally.
+
+Available destinations are:
+
+- **Standard AI:** the configured server's built-in provider, if enabled.
+- **Bring your own key:** sends a request directly from the desktop app to the configured provider. Its API key is stored in the OS credential store.
+- **On-device model:** sends directly to a model endpoint on localhost.
+
+The aggregation starts at 30-minute intervals and broadens to daily or seven-day intervals as needed to fit the input budget. If allowed, the model can request up to two finer-detail lookups from the device. For the built-in provider, the server forwards the confirmed input to OpenAI; see [Sync API and self-hosting](Sync-API#optional-local-inference) and [Architecture and data](Architecture#ai-summary-data).
+
+## Account and devices
+
+The **Account and devices** panel lists signed-in devices and lets you revoke another device's sync access. It also supports password changes, which require the current password and Secret Key, and account deletion, which requires reauthentication and handle confirmation.
+
+Signing out stops collection and sync and deletes local history and related data. Unsynced changes will be lost. A subsequent sign-in can download history still retained by the server. Account deletion removes active server data and disables sync on all devices; already downloaded copies on other devices are not remotely erased, and backups may retain data for the operator's stated retention period.
