@@ -14,18 +14,18 @@ In **Collection settings**, choose:
 
 - **AFK minutes:** 1–1,440 minutes; defaults to five. The collector closes the active interval when the user is AFK or the screen is locked.
 - **Window titles:** collect titles for allowlisted apps (default), all apps, or none. Enter comma-separated app names for the allowlist.
-- **Git tracking:** enable or disable Git change collection from enabled VS Code workspaces. This is enabled by default.
+- **Git tracking:** enable or disable Git change collection from enabled local VS Code workspaces. This is enabled by default.
 - **Launch at Windows sign-in:** optionally start the app when the Windows user signs in.
 
 Press **Start collection** to begin. Settings cannot be changed while collecting. The app continues in the system tray when its window is closed; the tray can reopen the window, pause collection, or quit the app. Pausing or quitting closes any open interval.
 
-Install and enable the [VS Code extension](VS-Code-Extension) to allow file and Git tracking for specific trusted workspaces.
+Install and enable the [VS Code extension](VS-Code-Extension) to allow file tracking for specific trusted workspaces and local Git tracking. Remote SSH workspaces can send file-activation events, but remote repositories are not tracked for Git changes.
 
 ## History and sync
 
 History is stored locally in SQLite. The app synchronizes automatically about every 15 seconds and provides **Sync now** for an immediate sync. Events created offline remain queued until they can be uploaded.
 
-Search terms match event types and payload data. Use either or both date boundaries; dates are interpreted in the device's local time zone and boundaries include the selected days. The app shows the matching event count, a timeline, and app usage totals clipped to the selected date range. It does not display a list of individual events.
+Search terms match event types and payload data. Use either or both date boundaries; dates are interpreted in the device's local time zone and boundaries include the selected days. Under **History filters → Event filters**, combine facets for recording device, work target, event type, workspace, repository, and branch. Multiple selections within a facet match any selected value; selections across facets are combined. Facet options are based on events matching the current search and date range. **Not set** includes events without a value, and detached-HEAD events have their own branch option. The app shows the matching event count, a timeline, and app usage totals clipped to the selected date range. It does not display a list of individual events.
 
 Use **Delete matching events** (or **Delete all history**) to select events for bulk deletion. Deletion removes each selected event or interval in full and syncs the deletion to other devices. The selection is fixed when the confirmation appears.
 

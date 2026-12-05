@@ -1,13 +1,13 @@
 # RustyRecaller
 
-RustyRecaller records selected development activity locally, encrypts event history on the device, and can sync it between registered devices. Its desktop history view supports local search, date filtering, timelines, bulk deletion, and AI-generated summaries. Windows is the primary desktop collection platform; a Linux CLI supports shell-command collection on headless hosts.
+RustyRecaller records selected development activity locally, encrypts event history on the device, and can sync it between registered devices. Its desktop history view supports local search, date and event-facet filtering, timelines, bulk deletion, and AI-generated summaries. Windows is the primary desktop collection platform; a Linux CLI supports shell-command collection on headless hosts.
 
 ## Wiki pages
 
 - [Desktop app](Desktop-App) — sign-in, collection settings, history, summaries, and account management.
 - [Sync API and self-hosting](Sync-API) — run the API with Docker Compose or deploy it to Cloudflare Workers.
 - [Linux CLI](Linux-CLI) — record commands directly or through Bash/zsh hooks, and sync from a headless host.
-- [VS Code extension](VS-Code-Extension) — enable workspace file and Git tracking on Windows.
+- [VS Code extension](VS-Code-Extension) — enable workspace file and local Git tracking on Windows, including file tracking for Remote SSH workspaces.
 - [Architecture and data](Architecture) — repository components, event flow, encryption, and data boundaries.
 - [Development](Development) — workspace layout and build commands.
 
@@ -37,8 +37,8 @@ See [Development](Development) for production builds and platform scope.
 ## What it collects
 
 - **Foreground apps:** app names and usage intervals. Window titles can be restricted to an app allowlist, enabled for all apps, or disabled. The default is allowlist-only.
-- **VS Code:** active file paths relative to an enabled workspace; file contents are not collected.
-- **Git:** branch switches, commit times, changed file paths, and added/deleted line counts from enabled workspaces; patches and file contents are not collected.
+- **VS Code:** active file paths relative to an enabled workspace; local workspaces can include repository and branch metadata when Git collection is enabled. File contents are not collected. Trusted Remote SSH workspaces can send file paths but do not provide remote Git tracking.
+- **Git:** branch switches, commit times, changed paths, and added/deleted line counts from enabled local workspaces; patches and file contents are not collected.
 - **Linux shell:** names, durations, and exit codes for allowed commands captured through the CLI. Arguments, environment variables, and standard input/output are not collected.
 
 Collection can be paused. Windows collection also pauses while the screen is locked or the user is AFK. Read [Architecture and data](Architecture) for data flow and encryption boundaries.

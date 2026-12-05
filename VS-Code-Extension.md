@@ -1,6 +1,6 @@
 # VS Code extension
 
-The RustyRecaller extension connects VS Code on Windows to the local desktop collector. It reports active file paths and workspace folders; it does not read file contents. Its Git workspace notifications let the collector discover permitted repositories.
+The RustyRecaller extension connects VS Code on Windows to the local desktop collector. It reports workspace-relative active file paths, not file contents. Tracking requires a trusted workspace and explicit consent; use the Command Palette to enable or disable it for the workspace. The status bar icon shows whether tracking is enabled and can toggle it.
 
 ## Build and launch for development
 
@@ -12,14 +12,20 @@ npm run build -w extensions/vscode
 code --extensionDevelopmentPath="$PWD/extensions/vscode"
 ```
 
-Open a **trusted** local workspace, then run **RustyRecaller: Enable File and Git Tracking for This Workspace** from the Command Palette. The extension is unavailable in untrusted workspaces. To stop sending workspace and file updates, run **RustyRecaller: Disable File and Git Tracking for This Workspace**.
+Open a **trusted** workspace, then run **RustyRecaller: Enable File and Git Tracking for This Workspace**. The extension is unavailable in untrusted workspaces. To stop sending workspace and file updates, run **RustyRecaller: Disable File and Git Tracking for This Workspace**.
 
-The extension forwards the active file's path relative to its workspace and the workspace name (or folder name if no workspace name is available). The collector rejects paths outside the workspace. It only uses local filesystem workspaces. File activation events are recorded while desktop collection is active.
+The extension activates on Windows and communicates over a named pipe restricted to the local Windows user. File activation events are recorded only while desktop collection is active. If the collector is unavailable, events are not recorded.
 
-Git collection also requires **Collect Git changes from enabled VS Code workspaces** in the desktop app. When enabled, the collector polls discovered Git roots and records branch switches and commit summaries, including relative file paths and added/deleted line counts. It does not collect patches or file contents.
+## Local workspaces and Git
 
-## Platform and permissions
+For local workspaces, the extension sends workspace folders so the collector can discover Git repositories. With **Collect Git changes from enabled VS Code workspaces** enabled in Desktop, the collector polls those repositories for branch switches and commits, including commit summaries, relative changed-file paths, and added/deleted line counts. It does not collect patches or file contents.
 
-The extension activates on Windows only and communicates with the collector over a per-Windows-user named pipe. The pipe rejects remote clients and accepts workspace updates only from the local session. A workspace must be trusted and explicitly enabled before its folders and active-file paths are sent.
+When Git collection is enabled, new local file-activation events also include the repository name and branch at the time of activation (or detached-HEAD status). Desktop omits this metadata when Git collection is disabled. Older events may have no repository or branch metadata.
 
-If collection is not active, the desktop collector is unavailable, or the workspace is disabled/untrusted, file and Git workspace tracking does not occur.
+## Remote SSH
+
+Install the extension on the Windows machine running RustyRecaller Desktop. Open a trusted Remote SSH workspace and use the status bar icon or the enable command to turn on tracking. File switches appear in a **VS Code · connection · workspace** timeline lane. The extension sends workspace-relative paths to the local collector. Remote workspace folders and remote Git repositories are not sent or tracked by this integration; Git metadata and repository polling apply to local workspaces only.
+
+## History filters
+
+In Desktop, open **History filters → Event filters** to combine filters for recording device, work target, event type, workspace, repository, and branch. Older events without branch metadata match **Not set**; detached-HEAD events have a separate branch option.
