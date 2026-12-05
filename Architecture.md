@@ -25,7 +25,7 @@ The desktop stores session credentials in the OS credential store and history in
 
 - Foreground collection records app name and usage intervals. Titles are allowlisted by default, can be collected for all apps, or disabled. Measurement stops while locked or AFK; idle threshold defaults to five minutes.
 - IDE events contain relative paths and workspace names, never file contents. VS Code tracking is Windows-only, requires a trusted workspace and explicit enablement.
-- Git records branch switches, commit times, changed relative paths, and added/deleted line counts. It does not collect patches or file contents.
+- Git collection applies to local repositories discovered from enabled VS Code workspaces. It records branch switches, branch-active intervals, commit times, changed relative paths, and added/deleted line counts. Branch intervals are periodically split and closed when the branch changes, collection becomes inactive, or the workspace is no longer tracked. Detached HEAD is represented as a branch state. Git does not collect patches or file contents.
 - Shell events contain command name, duration, and exit code only. Arguments, environment variables, and standard input/output are excluded. Unsafe-to-identify interactive shell commands are skipped.
 
 ## Sync behavior

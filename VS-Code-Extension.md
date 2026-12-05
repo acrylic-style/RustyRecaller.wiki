@@ -18,7 +18,7 @@ The extension activates on Windows and communicates over a named pipe restricted
 
 ## Local workspaces and Git
 
-For local workspaces, the extension sends workspace folders so the collector can discover Git repositories. With **Collect Git changes from enabled VS Code workspaces** enabled in Desktop, the collector polls those repositories for branch switches and commits, including commit summaries, relative changed-file paths, and added/deleted line counts. It does not collect patches or file contents.
+For local workspaces, the extension sends workspace folders so the collector can discover Git repositories. With **Collect Git changes from enabled VS Code workspaces** enabled in Desktop, the collector polls those repositories for branch switches, branch-active intervals, and commits, including commit summaries, relative changed-file paths, and added/deleted line counts. Branch intervals identify the repository and branch (including detached HEAD) and are closed when collection pauses or the repository is no longer tracked. Git does not collect patches or file contents.
 
 When Git collection is enabled, new local file-activation events also include the repository name and branch at the time of activation (or detached-HEAD status). Desktop omits this metadata when Git collection is disabled. Older events may have no repository or branch metadata.
 
