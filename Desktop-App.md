@@ -26,7 +26,7 @@ Install and enable the [VS Code extension](VS-Code-Extension) to allow file trac
 
 Screenshots are stored only on this device, encrypted with the history key before they are written to disk. They are not synced or included in AI summaries or MCP history. Captures that cannot be rendered are skipped; images are reduced to a maximum 1,920-pixel long edge and encoded as WebP when supported.
 
-Screenshot markers appear on the timeline and in **Local screenshots**. Use the History date filters to choose a range, click a timeline marker or browse the panel to preview a capture, and delete an individual image, images in the selected date range, or all local screenshots. Deleting screenshots does not delete history events. Signing out removes local screenshots along with other local data.
+Screenshot markers appear in the timeline's **Screenshots** lane. Use the History date filters to choose a range, then click a marker to preview a capture; a grouped marker opens its newest screenshot. While previewing, use **Older screenshot** and **Newer screenshot** to move between captures in the selected dates. The **Local screenshots** panel below the timeline lets you delete an individual image, images in the selected date range, or all local screenshots. Deleting screenshots does not delete history events. Signing out removes local screenshots along with other local data.
 
 ## History and sync
 
