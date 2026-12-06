@@ -29,6 +29,10 @@ The desktop stores session credentials in the OS credential store and history in
 - When Git collection is enabled, the collector also records `ide.repository_interval` events for the repository and branch of the active editor in a focused local VS Code window. The extension refreshes this context about every five seconds. These intervals are separate from repository branch-active intervals and end when the relevant foreground/editor context is no longer observed or collection stops. Remote workspaces do not supply repository intervals.
 - Shell events contain command name, duration, and exit code only. Arguments, environment variables, and standard input/output are excluded. Unsafe-to-identify interactive shell commands are skipped.
 
+## Local screenshots
+
+On Windows, screenshot capture is optional and off by default. When enabled, the collector attempts captures of configured executable names in the foreground, initially and at most once per minute while active. The app stores the image and app name locally, encrypted with the history key; these captures are not history events and are not synced or sent to AI features. Users can preview and delete them separately from synced event history. Sign-out removes the local screenshot data.
+
 ## Sync behavior
 
 `POST /v1/sync/changes` accepts additions and deletions in batches of up to 200 operations and 1 MiB. A successful batch is committed atomically. Operation IDs make identical retries idempotent; reusing an ID with different content conflicts. Deletion markers prevent an old queued add from restoring a deleted event. Downloads return ordered pages and an opaque cursor bound to the account. The desktop applies a page and its cursor together in local storage.

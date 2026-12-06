@@ -39,6 +39,7 @@ See [Development](Development) for production builds and platform scope.
 - **Foreground apps:** app names and usage intervals. Window titles can be restricted to an app allowlist, enabled for all apps, or disabled. The default is allowlist-only.
 - **VS Code:** active file paths relative to an enabled workspace; local workspaces can include repository and branch metadata when Git collection is enabled. A separate Active Git Repository timeline lane records the repository and branch in the active editor while a local VS Code window is focused. File contents are not collected. Trusted Remote SSH workspaces can send file paths but do not provide remote Git tracking.
 - **Git:** branch switches, branch-active intervals, commit times, changed paths, and added/deleted line counts from enabled local workspaces; patches and file contents are not collected.
+- **Local screenshots:** optional Windows captures of configured foreground apps, stored encrypted on this device and not synced.
 - **Linux shell:** names, durations, and exit codes for allowed commands captured through the CLI. Arguments, environment variables, and standard input/output are not collected.
 
 Collection can be paused. Windows collection also pauses while the screen is locked or the user is AFK. Read [Architecture and data](Architecture) for data flow and encryption boundaries.

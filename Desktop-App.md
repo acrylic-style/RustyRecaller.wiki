@@ -15,11 +15,18 @@ In **Collection settings**, choose:
 - **AFK minutes:** 1–1,440 minutes; defaults to five. The collector closes the active interval when the user is AFK or the screen is locked.
 - **Window titles:** collect titles for allowlisted apps (default), all apps, or none. Enter comma-separated app names for the allowlist.
 - **Git tracking:** enable or disable Git change collection from enabled local VS Code workspaces. This is enabled by default.
+- **Capture local screenshots of allowed apps:** optional and off by default. Enter comma-separated executable names (for example, `Code.exe`) while collection is paused. When enabled, the collector attempts a capture immediately and then at most once per minute while active, for a matching foreground app.
 - **Launch at Windows sign-in:** optionally start the app when the Windows user signs in.
 
 Press **Start collection** to begin. Settings cannot be changed while collecting. The app continues in the system tray when its window is closed; the tray can reopen the window, pause collection, or quit the app. Pausing or quitting closes any open activity intervals, including Git branch and active repository intervals.
 
 Install and enable the [VS Code extension](VS-Code-Extension) to allow file tracking for specific trusted workspaces and local Git tracking. With Git tracking enabled, the timeline also records an **Active Git Repository** lane for the repository and branch in the active editor while a local VS Code window is focused. Remote SSH workspaces can send file-activation events, but remote repositories are not tracked for Git changes or this lane.
+
+## Local screenshots
+
+Screenshots are stored only on this device, encrypted with the history key before they are written to disk. They are not synced or included in AI summaries or MCP history. Captures that cannot be rendered are skipped; images are reduced to a maximum 1,920-pixel long edge and encoded as WebP when supported.
+
+Screenshot markers appear on the timeline and in **Local screenshots**. Use the History date filters to choose a range, click a timeline marker or browse the panel to preview a capture, and delete an individual image, images in the selected date range, or all local screenshots. Deleting screenshots does not delete history events. Signing out removes local screenshots along with other local data.
 
 ## History and sync
 
@@ -27,7 +34,7 @@ History is stored locally in SQLite. The app synchronizes automatically about ev
 
 Search terms match event types and payload data. Use either or both date boundaries; dates are interpreted in the device's local time zone and boundaries include the selected days. Under **History filters → Event filters**, combine facets for recording device, work target, event type, workspace, repository, and branch. Multiple selections within a facet match any selected value; selections across facets are combined. Facet options are based on events matching the current search and date range. **Not set** includes events without a value, and detached-HEAD events have their own branch option. The timeline shows Git branch intervals in repository-specific lanes and active repository intervals in the **Active Git Repository** lane; intervals that overlap the selected date range are included. Adjacent intervals for the same repository and branch are combined in the display. The app shows the matching event count, a timeline, and app usage totals clipped to the selected date range. It does not display a list of individual events.
 
-Use **Delete matching events** (or **Delete all history**) to select events for bulk deletion. Deletion removes each selected event or interval in full and syncs the deletion to other devices. The selection is fixed when the confirmation appears.
+Use **Delete matching events** (or **Delete all history**) to select events for bulk deletion. Deletion removes each selected event or interval in full and syncs the deletion to other devices. The selection is fixed when the confirmation appears. This event deletion is separate from local screenshot deletion.
 
 ## AI summaries
 
