@@ -54,14 +54,14 @@ The aggregation starts at 30-minute intervals and broadens to daily or seven-day
 
 ## External AI clients (MCP)
 
-In **External AI (MCP)**, review the data-sharing notice, and confirm. The app shares the current history available in its timeline with a local MCP client. By default, shared details omit window titles and file paths; select **Include file paths and window titles** during confirmation to share them. Shared events can also include timestamps, event types, app names, workspaces, work targets, repositories, branches, command names, end times, durations, and exit codes. MCP clients may forward results to an AI provider or another external service.
+In **External AI (MCP)**, review the data-sharing notice and confirm before enabling. The app shares the history events currently available to its MCP panel with a local MCP client. Shared details include timestamps, event types, app names, command names, and Git/IDE metadata such as workspaces, repositories, branches, and commit identifiers. Window titles and opened or committed file paths are excluded by default. Select **Include opened and committed file paths and window titles** during confirmation to share them. MCP clients may forward tool results to an AI provider or another external service.
 
 After enabling, configure a client to use the displayed Streamable HTTP endpoint and `Authorization: Bearer <token>` header. The endpoint listens on the device's loopback address using a generated port, and a fresh token and endpoint are generated each time MCP is enabled. Keep the token private. MCP is disabled by default and stops when disabled, when signing out, or when quitting the app; it does not automatically re-enable after a restart.
 
 The server provides two read-only tools:
 
 - `summarize_activity` counts events by type in the requested range.
-- `search_history` finds events in the requested range, optionally matching text in event types or details. Results are newest first; the default limit is 25 and the maximum is 100.
+- `search_history` finds events in the requested range, optionally matching text in event types, details, or shared file paths. Results are newest first; the default limit is 25 and the maximum is 100.
 
 Both tools require `fromMs` (inclusive) and `toMs` (exclusive), as UTC Unix timestamps in milliseconds. MCP access does not modify history.
 

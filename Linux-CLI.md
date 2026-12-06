@@ -76,8 +76,41 @@ exit
 
 Use `session zsh --all` for zsh. Enter the vault passphrase once when starting a session. Commands outside the allowlist are still run normally but are not recorded. Even with `--all`, collection skips commands that cannot be safely identified, including pipelines, redirections, compound syntax, quoted lines, and background jobs. For aliases, the recorded name is the one typed.
 
+## Local MCP for AI clients
+
+MCP exposes read-only history tools to a local AI client. Start and unlock the systemd user service with `rusty-recaller activate` (or `rusty-recaller activate --all`), then review the sharing notice and approve with:
+
+```sh
+rusty-recaller enable-mcp
+```
+
+Type `ENABLE` at the prompt. The client must run as the same Linux user. It may forward tool results to an external AI provider. For clients that use an `mcpServers` configuration, register the absolute path to the binary:
+
+```json
+{
+  "mcpServers": {
+    "rusty-recaller": {
+      "command": "/home/your-user/.local/bin/rusty-recaller",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+The tools take `fromMs` (inclusive) and `toMs` (exclusive) as Unix timestamps in milliseconds. `search_history` searches command-name substrings and returns recent matching commands; `query` is optional and `limit` defaults to 25, up to 100. `summarize_activity` counts commands by name, returning up to 100 names. These two tools search this device's pending queue and local archive, not server-side history.
+
+MCP can also search synced Git and IDE history from all syncing devices. Explicitly approve this broader access with:
+
+```sh
+rusty-recaller enable-mcp --include-synced
+```
+
+This enables the read-only `search_git_history` tool, which searches by repository, branch, commit, workspace, or recorded file path. Results can include opened file paths and up to 20 recorded paths per commit. The sync API must be reachable for this search. The normal command-history tools continue to search only this device's shell history. Search queries are optional (up to 64 characters); results default to 25, with a maximum of 100.
+
+Revoke MCP access with `rusty-recaller disable-mcp`. Approval is cleared when the service stops or the vault is locked. Successfully uploaded shell events move to `$XDG_STATE_HOME/rustyrecaller/shell-history` (default `~/.local/state/rustyrecaller`). MCP can search this archive and the pending queue; it does not backfill earlier uploaded events. The archive is independent of server-side history deletion and has no automatic expiration.
+
 ## Local state and removal
 
 State is kept under `${XDG_STATE_HOME:-$HOME/.local/state}/rustyrecaller`. The vault encrypts device credentials and history keys with AES-256-GCM using a key derived from the vault passphrase with scrypt. Command events are encrypted with the history key. The state directory must be owned by the user and have mode `0700`.
 
-To remove the systemd integration, run `rusty-recaller uninstall-service` and remove the hook-loading line from the shell startup file. This retains the vault, queue, and linger setting. To remove local queued data, delete `shell-session` and `shell-queue` in the state directory. Revoke the Linux device from the desktop app's device settings to disable its server access.
+To remove the systemd integration, run `rusty-recaller uninstall-service` and remove the hook-loading line from the shell startup file. This retains the vault, queue, archive, and linger setting. To remove local data, delete `shell-session`, `shell-queue`, and `shell-history` in the state directory; this also deletes unsynced events. Revoke the Linux device from the desktop app's device settings to disable its server access.
