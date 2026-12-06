@@ -78,6 +78,12 @@ The device-label migration adds the `encrypted_label` column. Node.js runs migra
 npm run migrate -w sync-api
 ```
 
+## Request diagnostics and logs
+
+API responses include an `X-Request-Id` header. A valid UUID supplied by a client is retained; otherwise the API generates an ID. Desktop and Linux CLI sync errors may include this ID—use it to correlate a client report with API logs. API request logs include the ID, method, matched route, status, and duration; unhandled errors log the ID and a sanitized error code. Successful health checks are not logged by the request middleware.
+
+Sync upload logs also record when a request is waiting for the per-account database lock, when the lock is acquired, and when the upload commits. These entries include the request ID, operation count, and relevant elapsed time, not request bodies or ciphertext. Logs are JSON records; avoid adding credentials or other sensitive information when sharing diagnostic output.
+
 ## Verification and operations
 
 Run the sync integration test against a dedicated test database and a running API (or Worker):

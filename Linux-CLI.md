@@ -52,6 +52,8 @@ rusty-recaller lock
 
 The systemd service syncs on unlock and about once a minute. Failed uploads remain queued for another attempt. A reboot or service stop locks the vault until activation. If you customize `XDG_STATE_HOME`, use the same value for the user service.
 
+Sync failures print diagnostic context, including an API request ID when a response is received. Share that ID with the self-hosted API operator to correlate it with server logs. Failures before a response may instead include a timeout or network error code; automatic sync reports the specific error while keeping queued changes for retry.
+
 ## Collect only within a shell session
 
 For Bash 5 or later, install/configure [bash-preexec](https://github.com/rcaloras/bash-preexec) and add this after it is loaded in `.bashrc`:
