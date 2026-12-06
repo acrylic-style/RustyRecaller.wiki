@@ -70,6 +70,14 @@ For Compose PostgreSQL connected to Hyperdrive, the repository README documents 
 
 Sync writes are committed atomically. Operation IDs make retries idempotent; reuse with different content conflicts. Deletions are distributed as markers so retrying an old addition cannot restore a deleted event. Clients encrypt event bodies before upload; the server stores ciphertext and operational account/device/sync metadata.
 
+Authenticated device operations include `GET /v1/auth/devices`, which lists active devices with ID, creation time, current-device status, and an optional encrypted label, and `POST /v1/auth/devices/current/label`, which updates the authenticated device's encrypted label. Labels are encrypted by the desktop client with the account history key; the API stores and returns only ciphertext. Device revocation is available through `/v1/auth/devices/:id/revoke`.
+
+The device-label migration adds the `encrypted_label` column. Node.js runs migrations at startup; for Workers, apply migrations before deploying code that uses device labels:
+
+```sh
+npm run migrate -w sync-api
+```
+
 ## Verification and operations
 
 Run the sync integration test against a dedicated test database and a running API (or Worker):
@@ -78,4 +86,4 @@ Run the sync integration test against a dedicated test database and a running AP
 SYNC_TEST_URL=http://127.0.0.1:3001 npm run verify:sync -w sync-api
 ```
 
-Migrations run at startup for Node.js and on explicit migration invocation for the Worker workflow. Node.js retention and expired-login-challenge cleanup run periodically. Review the repository README for PostgreSQL backup, restore, rollback-protection, and built-in AI troubleshooting procedures before operating a production deployment.
+Node.js retention and expired-login-challenge cleanup run periodically. Review the repository README for PostgreSQL backup, restore, rollback-protection, and built-in AI troubleshooting procedures before operating a production deployment.
