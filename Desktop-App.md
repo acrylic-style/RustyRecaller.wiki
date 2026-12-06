@@ -15,7 +15,7 @@ In **Collection settings**, choose:
 - **AFK minutes:** 1–1,440 minutes; defaults to five. The collector closes the active interval when the user is AFK or the screen is locked.
 - **Window titles:** collect titles for allowlisted apps (default), all apps, or none. Enter comma-separated app names for the allowlist.
 - **Git tracking:** enable or disable Git change collection from enabled local VS Code workspaces. This is enabled by default.
-- **Capture local screenshots of allowed apps:** optional and off by default. Enter comma-separated executable names (for example, `Code.exe`) while collection is paused. When enabled, the collector attempts a capture immediately and then at most once per minute while active, for a matching foreground app.
+- **Local screenshots:** off by default. Choose **Off**, **Allowlist only**, or **All apps** while collection is paused. For allowlist-only capture, enter comma-separated executable names such as `Code.exe`; at least one name is required to start collection in that mode. When enabled, the collector attempts a capture immediately and then at most once per minute while active, for an eligible foreground app. Allowlist matching is case-insensitive.
 - **Launch at Windows sign-in:** optionally start the app when the Windows user signs in.
 
 Press **Start collection** to begin. Settings cannot be changed while collecting. The app continues in the system tray when its window is closed; the tray can reopen the window, pause collection, or quit the app. Pausing or quitting closes any open activity intervals, including Git branch and active repository intervals.
@@ -50,7 +50,7 @@ The aggregation starts at 30-minute intervals and broadens to daily or seven-day
 
 ## External AI clients (MCP)
 
-In **External AI (MCP)**, choose **Enable MCP**, review the data-sharing notice, and confirm. The app shares the current history available in its timeline with a local MCP client. By default, shared details omit window titles and file paths; select **Include file paths and window titles** during confirmation to share them. Shared events can also include timestamps, event types, app names, workspaces, work targets, repositories, branches, command names, end times, durations, and exit codes. MCP clients may forward results to an AI provider or another external service.
+In **External AI (MCP)**, review the data-sharing notice, and confirm. The app shares the current history available in its timeline with a local MCP client. By default, shared details omit window titles and file paths; select **Include file paths and window titles** during confirmation to share them. Shared events can also include timestamps, event types, app names, workspaces, work targets, repositories, branches, command names, end times, durations, and exit codes. MCP clients may forward results to an AI provider or another external service.
 
 After enabling, configure a client to use the displayed Streamable HTTP endpoint and `Authorization: Bearer <token>` header. The endpoint listens on the device's loopback address using a generated port, and a fresh token and endpoint are generated each time MCP is enabled. Keep the token private. MCP is disabled by default and stops when disabled, when signing out, or when quitting the app; it does not automatically re-enable after a restart.
 
